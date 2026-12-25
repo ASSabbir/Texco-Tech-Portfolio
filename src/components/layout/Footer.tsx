@@ -12,6 +12,7 @@ import { num, pick } from "@/lib/i18n";
 export function Footer() {
   const t = useTranslations();
   const locale = useLocale();
+  
   const columns = [
     { title: t("footer.company"), links: [["about", "/about"], ["brands", "/brands"], ["quality", "/quality"], ["cases", "/case-studies"], ["news", "/news"], ["career", "/career"]].map(([k, href]) => ({ href, label: t(`nav.${k}`) })) },
     { title: t("footer.products"), links: [...categories.slice(0, 2), ...categories.slice(7)].map((c) => ({ href: `/products/${c.slug}`, label: pick(locale, c.name) })).concat({ href: "/products", label: t("cta.all") }) },
